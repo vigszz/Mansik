@@ -1,7 +1,7 @@
 "use strict";
 
 // Set this to your FastAPI base URL if you change its host or port.
-window.AFTER_THE_SCROLL_API_URL = "http://127.0.0.1:8000";
+window.AFTER_THE_SCROLL_API_URL = "https://mansik-health-score-crdi.onrender.com";
 
 
 const form = document.querySelector("#profile");
@@ -11,7 +11,7 @@ const submit = document.querySelector("#submit");
 const result = document.querySelector("#result");
 const resultBody = document.querySelector("#result-body");
 const initialResult = resultBody.cloneNode(true);
-const apiBase = (window.AFTER_THE_SCROLL_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+const apiBase = (window.AFTER_THE_SCROLL_API_URL || "https://mansik-health-score-crdi.onrender.com").replace(/\/+$/, "");
 
 const groups = [
   {title: "About you", icon: "person", fields: [
