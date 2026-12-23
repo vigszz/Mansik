@@ -150,3 +150,48 @@ h1{font-size:clamp(3rem,5.3vw,5rem)}
  .section-title::after{display:none}
  .hero h1{font-size:2.15rem}
 }
+
+@keyframes arrive {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:none}
+}
+@keyframes settle {
+  from {opacity:0;transform:translate(14px,10px) rotate(3deg) scale(.96)}
+  to {opacity:1;transform:none}
+}
+@keyframes reveal-section {
+  from {opacity:.65;transform:translateY(15px)}
+  to {opacity:1;transform:none}
+}
+@keyframes show-score {
+  from {opacity:0;transform:translateY(10px) scale(.92)}
+  to {opacity:1;transform:none}
+}
+@keyframes spin {to {transform:rotate(1turn)}}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-copy {animation:arrive .52s ease-out both}
+  .still-life {animation:settle .78s .06s cubic-bezier(.2,.8,.25,1) both}
+  #result {animation:arrive .5s .15s ease-out backwards}
+  @supports (animation-timeline:view()) {
+    .form-section:not(:focus-within) {
+      animation:reveal-section linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 24%;
+    }
+  }
+  .medallion,.pill span,.submit,.still-life {transition:transform .25s ease,background-color .2s ease}
+  .form-section:focus-within .medallion {transform:rotate(-8deg) scale(1.1)}
+  .pill input:checked + span {animation:show-score .25s ease-out}
+  .submit:not(:disabled):active {transform:scale(.98)}
+  .submit:disabled::before {
+    content:"";display:inline-block;vertical-align:-.12em;margin-right:.65em;
+    width:.9em;height:.9em;border:2px solid #ffffff65;border-top-color:white;
+    border-radius:50%;animation:spin .8s linear infinite;
+  }
+  .score {animation:show-score .55s cubic-bezier(.2,.9,.3,1.25) backwards}
+  .score-label,.reading[open] p {animation:arrive .36s ease-out backwards}
+  @media (hover:hover) {
+    .hero:hover .still-life {transform:translateY(-5px) rotate(-1deg)}
+    .submit:not(:disabled):hover,.pill:hover span {transform:translateY(-2px)}
+  }
+}
